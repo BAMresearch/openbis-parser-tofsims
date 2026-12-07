@@ -7,15 +7,15 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any
 
-import bam_masterdata.datamodel.vocabulary_types  # noqa: F401 - triggers vocabulary registration
-from bam_masterdata.datamodel.mass_spectrometry.object_types import SIMS, MassSpec
+import bam_masterdata.datamodel.v0.vocabulary_types  # noqa: F401 - triggers vocabulary registration
+from bam_masterdata.datamodel.v0.mass_spectrometry.object_types import SIMS, MassSpec
 
 # NOTE (2026-08-25): in bam-masterdata 0.11.5, the ToF-SIMS experimental
 # step class is called `SIMS` (not `ExperimentalStep_SIMS`) and, together
 # with `MassSpec`, lives in the mass_spectrometry submodule - not the
 # top-level object_types module. `Sample` is still top-level. Confirmed
 # directly against the installed package source.
-from bam_masterdata.datamodel.object_types import Sample
+from bam_masterdata.datamodel.v0.object_types import Sample
 from bam_masterdata.parsing import AbstractParser
 from pySPM.Block import Block, MissingBlockError
 
